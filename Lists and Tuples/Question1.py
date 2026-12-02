@@ -24,10 +24,7 @@ r) Display the total number of elements in the list.
 numbers = []
 for number in range(1, 21):
     if number % 2 == 0 or number % 3 == 0:
-
-
-
-        numbers.append(number)
+            numbers.append(number)
 print("List:", numbers)
 print("First and last:", numbers[0], numbers[-1])
 print("First three:", numbers[:3])

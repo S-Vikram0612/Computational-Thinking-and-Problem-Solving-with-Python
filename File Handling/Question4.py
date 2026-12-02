@@ -14,11 +14,11 @@ lowercase = 0
 digits = 0
 for char in contents:
     if char.isupper():
-        uppercase += 1
+            uppercase += 1
     elif char.islower():
-        lowercase += 1
+            lowercase += 1
     elif char.isdigit():
-        digits += 1
+            digits += 1
 print(contents)
 print("Uppercase letters:", uppercase)
 print("Lowercase letters:", lowercase)

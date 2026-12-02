@@ -10,6 +10,5 @@ def calculate_bill(units, rate=8):
     energy_cost = units * rate
     surcharge = energy_cost * 0.10 if units > 300 else 0
     return energy_cost + surcharge + 50
-
-print("Default rate bill:", calculate_bill(float(input("Units (default-rate example): "))))
-print("Custom rate bill:", calculate_bill(float(input("Units (>300): ")), float(input("Rate: "))))
+print("Default rate bill =", calculate_bill(250))
+print("Custom rate bill =", calculate_bill(400, 10))

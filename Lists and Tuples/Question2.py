@@ -10,5 +10,5 @@ products = [101, 102, 103, 101, 104, 102, 105, 101]
 repeated = []
 for product_id in products:
     if products.count(product_id) > 1 and product_id not in repeated:
-        repeated.append(product_id)
+            repeated.append(product_id)
 print("Repeated product IDs:", repeated)

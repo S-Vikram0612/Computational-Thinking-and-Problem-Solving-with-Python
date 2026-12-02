@@ -5,14 +5,13 @@ returns both the LCM and HCF
 '''
 
 def hcf_recursive(a, b):
-    a, b = abs(a), abs(b)
-    if b == 0: return a
+    if b == 0:
+            return abs(a)
     return hcf_recursive(b, a % b)
-
 def lcm_hcf_recursive(a, b):
     hcf = hcf_recursive(a, b)
-    if hcf == 0: raise ValueError("Both numbers cannot be zero")
-    return abs(a * b) // hcf, hcf
-
-a, b = map(int, input("Enter two integers: ").split())
-print("LCM, HCF:", lcm_hcf_recursive(a, b))
+    lcm = 0 if hcf == 0 else abs(a * b) // hcf
+    return lcm, hcf
+num1=int(input("Enter number 1 : "))
+num2=int(input("Enter number 2 : "))
+print("LCM, HCF =", lcm_hcf_recursive(num1, num2))

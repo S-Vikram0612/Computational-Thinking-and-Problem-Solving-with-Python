@@ -24,9 +24,6 @@ print("Size:", sales.size)
 print("First three:", sales[:3])
 print("Last two:", sales[-2:])
 print("Total sold:", sales.sum())
-
-
-
 print("Difference between highest and lowest:", sales.max() - sales.min())
 print("Ascending:", np.sort(sales))
 print("Descending:", np.sort(sales)[::-1])

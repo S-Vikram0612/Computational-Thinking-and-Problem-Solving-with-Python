@@ -9,43 +9,40 @@ whether the given matrices are suitable for the required operation before perfor
 def read_matrix(rows, columns, name):
     matrix = []
     for i in range(rows):
-        row = []
-        for j in range(columns):
-            value = int(input(name + "[" + str(i + 1) + "," + str(j + 1) + "]: "))
-            row.append(value)
-        matrix.append(row)
+            row = []
+            for j in range(columns):
+                    value = int(input(name + "[" + str(i + 1) + "," + str(j + 1) + "]: "))
+                    row.append(value)
+            matrix.append(row)
     return matrix
 def display_matrix(matrix):
     for row in matrix:
-        print(row)
+            print(row)
 def add_matrices(a, b):
     if len(a) != len(b):
-        return None
+            return None
     if len(a[0]) != len(b[0]):
-        return None
+            return None
     result = []
-
-
-
     for i in range(len(a)):
-        row = []
-        for j in range(len(a[0])):
-            value = a[i][j] + b[i][j]
-            row.append(value)
-        result.append(row)
+            row = []
+            for j in range(len(a[0])):
+                    value = a[i][j] + b[i][j]
+                    row.append(value)
+            result.append(row)
     return result
 def multiply_matrices(a, b):
     if len(a[0]) != len(b):
-        return None
+            return None
     result = []
     for i in range(len(a)):
-        row = []
-        for j in range(len(b[0])):
-            value = 0
-            for k in range(len(b)):
-                value = value + a[i][k] * b[k][j]
-            row.append(value)
-        result.append(row)
+            row = []
+            for j in range(len(b[0])):
+                    value = 0
+                    for k in range(len(b)):
+                            value = value + a[i][k] * b[k][j]
+                    row.append(value)
+            result.append(row)
     return result
 rows_a = int(input("Number of rows in A: "))
 columns_a = int(input("Number of columns in A: "))
@@ -57,9 +54,6 @@ print("Matrix A:")
 display_matrix(A)
 print("Matrix B:")
 display_matrix(B)
-
-
-
 sum_matrix = add_matrices(A, B)
 if sum_matrix is None:
     print("Addition is not possible. The matrix dimensions must be equal.")

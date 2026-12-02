@@ -6,7 +6,10 @@ The email address should:
 • End with one of the following domains:  @snuchennai.edu.in ,  @snu.edu.in
 '''
 
-email = input("Enter email: ").strip().lower()
-domains = ("@snuchennai.edu.in", "@snu.edu.in")
-valid = email.endswith(domains) and email.count("@") == 1 and bool(email.split("@")[0])
-print("Valid email" if valid else "Invalid email")
+email = input("Enter email address: ")
+email = email.strip()
+email = email.lower()
+if email.endswith(("@snuchennai.edu.in", "@snu.edu.in")):
+    print("Valid email")
+else:
+    print("Invalid email")

@@ -24,16 +24,13 @@ trains = (
 print("First train:", trains[0][1], "-", trains[0][2])
 print("Third train details:", trains[2])
 for number, name, destination, departure in trains:
-
-
-
     print(number, name, destination, departure)
 search_destination = input("Enter destination: ").lower()
 found = False
 for train in trains:
     if train[2].lower() == search_destination:
-        print("Matching train:", train)
-        found = True
+            print("Matching train:", train)
+            found = True
 if not found:
     print("No train found for that destination")
 print("Train numbers:")

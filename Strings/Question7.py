@@ -5,6 +5,12 @@ Write a Python program to read a sentence and find:
 Use appropriate built-in string methods.
 '''
 
-words = input("Enter a sentence: ").split()
-print("Number of words:", len(words))
-print("Longest word:", max(words, key=len) if words else "")
+sentence = input("Enter a sentence: ")
+words = sentence.split()
+word_count = len(words)
+longest_word = ""
+for word in words:
+    if len(word) > len(longest_word):
+            longest_word = word
+print("Number of words =", word_count)
+print("Longest word =", longest_word)

@@ -4,10 +4,17 @@ letters, Digits, Special characters
 '''
 
 text = input("Enter a string: ")
-upper = lower = digits = special = 0
-for ch in text:
-    if ch.isupper(): upper += 1
-    elif ch.islower(): lower += 1
-    elif ch.isdigit(): digits += 1
-    else: special += 1
-print("Uppercase:", upper, "Lowercase:", lower, "Digits:", digits, "Special characters:", special)
+uppercase = lowercase = digits = special = 0
+for character in text:
+    if character.isupper():
+            uppercase += 1
+    elif character.islower():
+            lowercase += 1
+    elif character.isdigit():
+            digits += 1
+    elif not character.isspace():
+            special += 1
+print("Uppercase =", uppercase)
+print("Lowercase =", lowercase)
+print("Digits =", digits)
+print("Special characters =", special)

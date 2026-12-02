@@ -6,24 +6,27 @@ should call count() to determine the number of digits, using only integer variab
 '''
 
 def count(n):
-    n = abs(n)
-    digits = 1
-    while n >= 10:
-        n //= 10
-        digits += 1
+    value = abs(n)
+    digits = 0
+    if value == 0:
+            return 1
+    while value > 0:
+            digits += 1
+            value //= 10
     return digits
-
 def is_armstrong(n):
-    if n < 0: return False
+    if n < 0:
+            return False
     power = count(n)
-    original = n
+    value = n
     total = 0
-    if n == 0: return True
-    while n > 0:
-        digit = n % 10
-        total += digit ** power
-        n //= 10
-    return total == original
-
-number = int(input("Enter an integer: "))
-print("Armstrong number" if is_armstrong(number) else "Not an Armstrong number")
+    if value == 0:
+            total = 0
+    while value > 0:
+            digit = value % 10
+            total += digit ** power
+            value //= 10
+    return total == n
+number = int(input("Enter a number : "))
+print("Digit count =", count(number))
+print("Armstrong number =", is_armstrong(number))

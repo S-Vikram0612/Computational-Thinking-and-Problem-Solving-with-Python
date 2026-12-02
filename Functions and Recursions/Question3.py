@@ -7,7 +7,7 @@ once with a different price specified.
 '''
 
 def book_ticket(name, num_tickets, price_per_ticket=250):
-    return name, num_tickets * price_per_ticket
-
-print(book_ticket(num_tickets=2, name="Arun"))
-print(book_ticket(price_per_ticket=300, num_tickets=3, name="Priya"))
+    total = num_tickets * price_per_ticket
+    return name, total
+print(book_ticket(num_tickets=3, name="Asha"))
+print(book_ticket(price_per_ticket=300, num_tickets=2, name="Ravi"))

@@ -6,13 +6,27 @@ c) x − x²/2 + x³/3 − x⁴/4 + ··· up to n terms
 '''
 
 n = int(input("Enter number of terms n: "))
-if n <= 0:
-    raise ValueError("n must be positive")
-sum_a = sum(2 * i for i in range(1, n + 1))
+sum_a = 0
+for i in range(1, n + 1):
+    term = 2 * i
+    sum_a = sum_a + term
 print("Sum of series (a) =", sum_a)
-x = float(input("Enter x for series (b): "))
-sum_b = 1.0 + sum(x ** i / i for i in range(2, n + 1))
+print("------------------------------------------------------------------------------------------------------")
+x = float(input("Enter x: "))
+n = int(input("Enter number of terms n: "))
+sum_b = 1
+for i in range(2, n + 1):
+    term = (x ** i) / i
+    sum_b = sum_b + term
 print("Sum of series (b) =", sum_b)
-x = float(input("Enter x for series (c): "))
-sum_c = sum((1 if i % 2 else -1) * x ** i / i for i in range(1, n + 1))
+print("------------------------------------------------------------------------------------------------------")
+x = float(input("Enter x: "))
+n = int(input("Enter number of terms n: "))
+sum_c = 0
+for i in range(1, n + 1):
+    term = (x ** i) / i
+    if i % 2 == 0:
+            sum_c = sum_c - term
+    else:
+            sum_c = sum_c + term
 print("Sum of series (c) =", sum_c)

@@ -9,6 +9,6 @@ fh.close()
 out_file = open("recordcode.txt", "w")
 for line in lines:
     if not line.lstrip().startswith("#"):
-        out_file.write(line)
+            out_file.write(line)
 out_file.close()
 print("Filtered code copied to recordcode.txt")

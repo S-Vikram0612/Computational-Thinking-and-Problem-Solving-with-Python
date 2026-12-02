@@ -6,19 +6,23 @@ should be able to type “exit” at any point instead of a number to stop enter
 the program should display all four counts along with the total number of values entered.
 '''
 
-even = odd = positive = negative = total = 0
+even_count = odd_count = positive_count = negative_count = total_count = 0
 while True:
-    entry = input("Enter a number or 'exit': ").strip()
+    entry = input("Enter a number or type exit: ").strip()
     if entry.lower() == "exit":
-        break
-    try:
-        value = int(entry)
-    except ValueError:
-        print("Please enter an integer or 'exit'.")
-        continue
-    total += 1
-    if value % 2 == 0: even += 1
-    else: odd += 1
-    if value > 0: positive += 1
-    elif value < 0: negative += 1
-print("Even:", even, "Odd:", odd, "Positive:", positive, "Negative:", negative, "Total:", total)
+            break
+    number = int(entry)
+    total_count += 1
+    if number % 2 == 0:
+            even_count += 1
+    else:
+            odd_count += 1
+    if number > 0:
+            positive_count += 1
+    elif number < 0:
+            negative_count += 1
+print("Even numbers =", even_count)
+print("Odd numbers =", odd_count)
+print("Positive numbers =", positive_count)
+print("Negative numbers =", negative_count)
+print("Total values =", total_count)

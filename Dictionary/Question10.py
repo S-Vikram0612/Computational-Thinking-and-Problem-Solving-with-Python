@@ -14,7 +14,7 @@ mark = int(input("Enter a mark: "))
 names = []
 for name, student_mark in student_marks.items():
     if student_mark == mark:
-        names.append(name)
+            names.append(name)
 if names:
     print("Students with this mark:", names)
 else:

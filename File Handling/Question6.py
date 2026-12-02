@@ -9,8 +9,8 @@ def display_words():
     fh.close()
     short_words = []
     for word in words:
-        word = word.strip()
-        if len(word) < 4:
-            short_words.append(word)
+            word = word.strip()
+            if len(word) < 4:
+                    short_words.append(word)
     return short_words
 print(display_words())

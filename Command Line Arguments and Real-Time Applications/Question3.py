@@ -19,15 +19,43 @@ members.txt.
 h) Read the contents of members.txt and display the stored member information.
 '''
 
-members = [(101, "Arun", 12), (102, "Priya", 8), (103, "Karthik", 15), (104, "Meena", 5), (105, "Rahul", 10)]
-for record in members: print(record)
-member_details = {mid: (name, games) for mid, name, games in members}
-fees = {mid: games * 100 for mid, (name, games) in member_details.items()}
-for mid, (name, games) in member_details.items(): print(name, games, fees[mid])
-best = max(members, key=lambda record: record[2]); print("Most games:", best)
-member_id = int(input("Member ID: "))
-if member_id in member_details: print(member_id, member_details[member_id], "Fee:", fees[member_id])
-else: print("Member not found")
-with open("members.txt", "w", encoding="utf-8") as f:
-    for mid, (name, games) in member_details.items(): f.write(f"{mid}, {name}, games={games}, fee=₹{fees[mid]}\n")
-with open("members.txt", encoding="utf-8") as f: print(f.read())
+members = [
+    (101, "Arun", 12),
+    (102, "Priya", 8),
+    (103, "Karthik", 15),
+    (104, "Meena", 5),
+    (105, "Rahul", 10)
+]
+member_details = {}
+for member_id, name, games in members:
+    member_details[member_id] = (name, games)
+print("Member records and fees:")
+for member_id in member_details:
+    name = member_details[member_id][0]
+    games = member_details[member_id][1]
+    fee = games * 100
+    print(member_id, name, games, fee)
+most_games_id = members[0][0]
+most_games = members[0][2]
+for member in members:
+    if member[2] > most_games:
+            most_games = member[2]
+            most_games_id = member[0]
+print("Most games:", member_details[most_games_id][0], most_games)
+search_id = int(input("Enter Member ID: "))
+if search_id in member_details:
+    name = member_details[search_id][0]
+    games = member_details[search_id][1]
+    print(name, games, "Membership fee:", games * 100)
+else:
+    print("Member ID not found")
+fh = open("members.txt", "w")
+for member_id in member_details:
+    name = member_details[member_id][0]
+    games = member_details[member_id][1]
+    fh.write(str(member_id) + ", " + name + ", " + str(games)
+                    + ", " + str(games * 100) + "\n")
+fh.close()
+fh = open("members.txt", "r")
+print(fh.read())
+fh.close()

@@ -22,19 +22,16 @@ else:
     print(account["name"], "balance:", account["balance"])
     deposit = float(input("Deposit amount: "))
     if deposit > 0:
-        account["balance"] += deposit
+            account["balance"] += deposit
     else:
-
-
-
-        print("Deposit must be positive")
+            print("Deposit must be positive")
     withdrawal = float(input("Withdrawal amount: "))
     if withdrawal <= 0:
-        print("Withdrawal must be positive")
+            print("Withdrawal must be positive")
     elif withdrawal > account["balance"]:
-        print("Insufficient balance")
+            print("Insufficient balance")
     else:
-        account["balance"] -= withdrawal
+            account["balance"] -= withdrawal
 for number, account in accounts.items():
     print(number, account["name"], account["balance"])
 print("Total balance:", sum(account["balance"] for account in accounts.values()))

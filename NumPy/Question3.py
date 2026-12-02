@@ -24,9 +24,6 @@ aqi = np.array([
     [155, 160, 148, 170, 165]
 ])
 above_limit = aqi > 150
-
-
-
 station_maxima = aqi.max(axis=1)
 station_index = station_maxima.argmax()
 print("Dimensions:", aqi.ndim)

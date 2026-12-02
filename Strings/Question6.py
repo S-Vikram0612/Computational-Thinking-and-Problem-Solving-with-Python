@@ -6,6 +6,9 @@ Input: banana Output: b*n*n*
 
 text = input("Enter a string: ")
 result = ""
-for ch in text:
-    result += "*" if ch == "a" else ch
+for character in text:
+    if character == "a":
+            result += "*"
+    else:
+            result += character
 print(result)

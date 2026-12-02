@@ -4,10 +4,14 @@ miles and meters, returning both converted values.
 '''
 
 def convert_units(value, unit):
-    unit = unit.strip().lower()
-    if unit not in {"km", "kilometer", "kilometers"}:
-        raise ValueError("This function accepts kilometers")
-    return value * 0.621371, value * 1000
-
-miles, meters = convert_units(float(input("Distance in kilometers: ")), "km")
-print("Miles:", miles, "Meters:", meters)
+    if unit.lower()in ("km", "kilometre", "kilometer", "kilometres", "kilometers"):
+            miles = value * 0.621371
+            metres = value * 1000
+            return miles, metres
+    else:
+            raise ValueError("Unit must be km")
+value=float(input("Enter value : "))
+unit=input("Enter unit (km) : ")
+miles,metres=convert_units(value,unit)
+print("Miles : ",miles)
+print("Meters : ",metres)

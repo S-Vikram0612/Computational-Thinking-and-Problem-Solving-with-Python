@@ -24,14 +24,11 @@ students["103"] = {
     "Name": "Kavin", "Python": {"CAT1": 85, "CAT2": 88},
     "Java": {"CAT1": 80, "CAT2": 90}
 }
-
-
-
 totals = {}
 for reg_no, details in students.items():
     total = 0
     for subject in ("Python", "Java"):
-        total += details[subject]["CAT1"] + details[subject]["CAT2"]
+            total += details[subject]["CAT1"] + details[subject]["CAT2"]
     totals[reg_no] = total
     print(details["Name"], "total marks:", total)
 top_reg = max(totals, key=totals.get)

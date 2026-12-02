@@ -17,7 +17,7 @@ marks = [
 for student_number, student_marks in enumerate(marks, start=1):
     total = 0
     for mark in student_marks:
-        total += mark
+            total += mark
     average = total / len(student_marks)
     print("Student", student_number, "marks:", student_marks)
     print("Total:", total, "Average:", average)

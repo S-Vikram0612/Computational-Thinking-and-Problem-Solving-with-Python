@@ -17,18 +17,46 @@ e) Write the expense records and category-wise expenditure summary into
 travel_expenses.txt. Read the file and display the stored details.
 '''
 
-expenses = [("Food", 450), ("Transport", 300), ("Accommodation", 1500), ("Shopping", 800), ("Food", 250), ("Transport", 200), ("Food", 350)]
-for item in expenses: print(item)
-print("Total expenditure:", sum(amount for category, amount in expenses))
-summary = {}
-for category, amount in expenses: summary[category] = summary.get(category, 0) + amount
-for category, amount in summary.items(): print(category, amount)
-print("Highest category:", max(summary, key=summary.get))
-category = input("Category to search: ").strip().title()
-print("Amount:", summary.get(category, 0))
-with open("travel_expenses.txt", "w", encoding="utf-8") as f:
-    f.write("Records:\n")
-    for item in expenses: f.write(f"{item}\n")
-    f.write("Summary:\n")
-    for cat, amount in summary.items(): f.write(f"{cat}: ₹{amount}\n")
-with open("travel_expenses.txt", encoding="utf-8") as f: print(f.read())
+expenses = [
+    ("Food", 450),
+    ("Transport", 300),
+    ("Accommodation", 1500),
+    ("Shopping", 800),
+    ("Food", 250),
+    ("Transport", 200),
+    ("Food", 350)
+]
+category_totals = {}
+total_spent = 0
+for category, amount in expenses:
+    total_spent = total_spent + amount
+    if category in category_totals:
+            category_totals[category] = category_totals[category] + amount
+    else:
+            category_totals[category] = amount
+print("Expense records:")
+for record in expenses:
+    print(record)
+print("Total expenditure:", total_spent)
+print("Category totals:", category_totals)
+highest_category = ""
+highest_amount = -1
+for category in category_totals:
+    if category_totals[category] > highest_amount:
+            highest_category = category
+            highest_amount = category_totals[category]
+print("Highest category:", highest_category, highest_amount)
+search_category = input("Enter category to find: ").strip().title()
+if search_category in category_totals:
+    print(search_category, category_totals[search_category])
+else:
+    print("Category not found")
+fh = open("travel_expenses.txt", "w")
+fh.write("Expense records:\n")
+for record in expenses:
+    fh.write(str(record) + "\n")
+fh.write("Category totals: " + str(category_totals) + "\n")
+fh.close()
+fh = open("travel_expenses.txt", "r")
+print(fh.read())
+fh.close()

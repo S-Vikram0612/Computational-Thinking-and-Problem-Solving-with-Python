@@ -10,10 +10,10 @@ def assignment_analyser(filename):
     character_count = 0
     word_count = 0
     for line in lines:
-        character_count = character_count + len(line)
-        words = line.split()
-        for word in words:
-            word_count = word_count + 1
+            character_count = character_count + len(line)
+            words = line.split()
+            for word in words:
+                    word_count = word_count + 1
     line_count = len(lines)
     return character_count, word_count, line_count
 characters, words, lines = assignment_analyser("assignment.txt")

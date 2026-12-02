@@ -24,7 +24,4 @@ name, category, price, rating = product
 print(f"{name} is in {category}, costs ₹{price}, and has a rating of {rating}.")
 additional_details = (10, True)
 combined_product = product + additional_details
-
-
-
 print("Combined tuple:", combined_product)

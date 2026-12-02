@@ -4,5 +4,8 @@ palindrome.
 '''
 
 text = input("Enter a string: ")
-normalized = "".join(ch.lower() for ch in text if ch.isalnum())
-print("Palindrome" if normalized == normalized[::-1] else "Not a palindrome")
+normalized = text.replace(" ", "").lower()
+if normalized == normalized[::-1]:
+    print("Palindrome")
+else:
+    print("Not a palindrome")

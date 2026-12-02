@@ -4,6 +4,9 @@ Input: Learning #Python and #AI at #SNUChennai
 Output: #Python #AI #SNUChennai
 '''
 
-post = input("Enter post: ")
-hashtags = [word for word in post.split() if word.startswith("#") and len(word) > 1]
-print(" ".join(hashtags))
+post = input("Enter a social media post: ")
+words = post.split()
+print("Hashtags:")
+for word in words:
+    if word.startswith("#"):
+            print(word)

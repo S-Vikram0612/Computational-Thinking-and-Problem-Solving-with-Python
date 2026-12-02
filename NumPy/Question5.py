@@ -24,9 +24,6 @@ consumption = np.array([
     [25, 28, 30, 27],
     [15, 17, 16, 19]
 ])
-
-
-
 print("Dimensions:", consumption.ndim)
 print("Shape:", consumption.shape)
 print("Size:", consumption.size)
@@ -38,7 +35,7 @@ new_household = [18, 20, 22, 24]
 updated = np.zeros((6, 4), dtype=int)
 for row in range(5):
     for column in range(4):
-        updated[row][column] = consumption[row][column]
+            updated[row][column] = consumption[row][column]
 for column in range(4):
     updated[5][column] = new_household[column]
 print("After adding the new household:")
@@ -49,7 +46,7 @@ new_day = [16, 24, 12, 32, 20, 22]
 updated_with_day = np.zeros((6, 5), dtype=int)
 for row in range(6):
     for column in range(4):
-        updated_with_day[row][column] = updated[row][column]
+            updated_with_day[row][column] = updated[row][column]
     updated_with_day[row][4] = new_day[row]
 print("After inserting the new day:")
 print(updated_with_day)
@@ -57,30 +54,27 @@ without_third_household = np.zeros((4, 4), dtype=int)
 new_row = 0
 for row in range(5):
     if row != 2:
-
-
-
-        for column in range(4):
-            without_third_household[new_row][column] = consumption[row][column]
-        new_row = new_row + 1
+            for column in range(4):
+                    without_third_household[new_row][column] = consumption[row][column]
+            new_row = new_row + 1
 print("Original data without household 3:")
 print(without_third_household)
 high_households = []
 for row in range(5):
     found_high_value = False
     for column in range(4):
-        if consumption[row][column] > 25:
-            found_high_value = True
+            if consumption[row][column] > 25:
+                    found_high_value = True
     if found_high_value:
-        high_households.append(row)
+            high_households.append(row)
 print("Household indices with a reading above 25:", high_households)
 matching_households = []
 for row in range(5):
     found_match = False
     for column in range(4):
-        value = consumption[row][column]
-        if value == 10 or value == 20 or value == 30:
-            found_match = True
+            value = consumption[row][column]
+            if value == 10 or value == 20 or value == 30:
+                    found_match = True
     if found_match:
-        matching_households.append(row)
+            matching_households.append(row)
 print("Household indices matching 10, 20, or 30:", matching_households)

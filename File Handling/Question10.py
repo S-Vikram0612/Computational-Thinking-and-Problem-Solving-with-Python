@@ -24,29 +24,26 @@ reviews = fh.readlines()
 fh.close()
 report = open("sentiment_report.txt", "w")
 for review in reviews:
-
-
-
     words = review.split()
     positive_count = 0
     negative_count = 0
     for word in words:
-        word = word.strip().lower()
-        if word.endswith("."):
-            word = word[:-1]
-        if word in positive_words:
-            positive_count = positive_count + 1
-        if word in negative_words:
-            negative_count = negative_count + 1
+            word = word.strip().lower()
+            if word.endswith("."):
+                    word = word[:-1]
+            if word in positive_words:
+                    positive_count = positive_count + 1
+            if word in negative_words:
+                    negative_count = negative_count + 1
     if positive_count > negative_count:
-        category = "Positive"
-        positive_reviews = positive_reviews + 1
+            category = "Positive"
+            positive_reviews = positive_reviews + 1
     elif negative_count > positive_count:
-        category = "Negative"
-        negative_reviews = negative_reviews + 1
+            category = "Negative"
+            negative_reviews = negative_reviews + 1
     else:
-        category = "Neutral"
-        neutral_reviews = neutral_reviews + 1
+            category = "Neutral"
+            neutral_reviews = neutral_reviews + 1
     result = review.strip() + " - " + category
     print(result)
     report.write(result + "\n")

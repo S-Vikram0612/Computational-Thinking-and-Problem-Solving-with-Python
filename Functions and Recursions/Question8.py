@@ -5,13 +5,15 @@ b) / HCF(a, b). Do not use recursion or Python's built-in math.gcd()/math.lcm() 
 '''
 
 def find_lcm_hcf(a, b):
-    a, b = abs(a), abs(b)
-    if a == 0 or b == 0: raise ValueError("Both numbers must be non-zero")
-    x, y = a, b
-    while y:
-        x, y = y, x % y
-    hcf = x
-    return (a * b) // hcf, hcf
-
-a, b = map(int, input("Enter two integers: ").split())
-print("LCM, HCF:", find_lcm_hcf(a, b))
+    x, y = abs(a), abs(b)
+    first, second = x, y
+    while second != 0:
+            first, second = second, first % second
+    hcf = first
+    lcm = 0 if hcf == 0 else (x * y) // hcf
+    return lcm, hcf
+num1=int(input("Enter number 1 : "))
+num2=int(input("Enter number 2 : "))
+lcm, hcf = find_lcm_hcf(num1, num2)
+print("LCM =", lcm)
+print("HCF =", hcf)

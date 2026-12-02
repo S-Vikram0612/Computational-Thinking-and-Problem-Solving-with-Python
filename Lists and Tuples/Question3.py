@@ -10,24 +10,21 @@ def display_values(values):
 def find_smallest(values):
     smallest = values[0]
     for value in values:
-        if value < smallest:
-            smallest = value
+            if value < smallest:
+                    smallest = value
     return smallest
 def find_largest(values):
     largest = values[0]
     for value in values:
-        if value > largest:
-            largest = value
+            if value > largest:
+                    largest = value
     return largest
 def search_value(values, target):
     position = 0
     for value in values:
-        if value == target:
-            return position
-
-
-
-        position += 1
+            if value == target:
+                    return position
+            position += 1
     return -1
 numbers = []
 for i in range(10):

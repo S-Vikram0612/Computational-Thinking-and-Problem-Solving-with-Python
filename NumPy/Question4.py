@@ -24,9 +24,6 @@ revenue = np.array([
     [4500, 5500, 6000],
     [8000, 8500, 9000],
     [3000, 4000, 4500]
-
-
-
 ])
 screen_totals = revenue.sum(axis=1)
 print("Dimensions:", revenue.ndim)

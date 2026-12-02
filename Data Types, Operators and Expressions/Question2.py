@@ -13,11 +13,9 @@ c. Develop a program to compute the perimeter and area of the given geometric sh
 side = float(input("Enter the side of square: "))
 square_perimeter = 4 * side
 square_area = side * side
-
 print("SQUARE")
 print("Perimeter =", square_perimeter)
 print("Area =", square_area)
-
 # Rectangle
 length = float(input("Enter the length of rectangle: "))
 breadth = float(input("Enter the breadth of rectangle: "))
@@ -26,11 +24,9 @@ rectangle_area = length * breadth
 print("RECTANGLE")
 print("Perimeter =", rectangle_perimeter)
 print("Area =", rectangle_area)
-
 # Triangle
 base = float(input("Enter the base of triangle: "))
 height = float(input("Enter the height of triangle: "))
 triangle_area = 0.5 * base * height
-
 print("TRIANGLE")
 print("Area =", triangle_area)

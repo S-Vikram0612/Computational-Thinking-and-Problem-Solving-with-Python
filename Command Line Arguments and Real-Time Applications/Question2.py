@@ -17,10 +17,28 @@ f) Display the customer details, purchase amount, discount amount and final bill
 '''
 
 import sys
-if len(sys.argv) != 5: raise SystemExit("Usage: script.py CUSTOMER PRODUCT UNIT_PRICE QUANTITY")
-customer, product = sys.argv[1:3]
-price, quantity = float(sys.argv[3]), int(sys.argv[4])
-purchase = price * quantity
-rate = 0.15 if purchase >= 10000 else 0.10 if purchase >= 5000 else 0.05 if purchase >= 2000 else 0
-discount = purchase * rate
-print(f"Customer: {customer}\nProduct: {product}\nUnit price: ₹{price:.2f}\nQuantity: {quantity}\nPurchase amount: ₹{purchase:.2f}\nDiscount: ₹{discount:.2f}\nFinal bill: ₹{purchase-discount:.2f}")
+if len(sys.argv) != 5:
+    print("Usage: python bill.py CUSTOMER PRODUCT UNIT_PRICE QUANTITY")
+else:
+    customer = sys.argv[1]
+    product = sys.argv[2]
+    unit_price = float(sys.argv[3])
+    quantity = int(sys.argv[4])
+    purchase_amount = unit_price * quantity
+    if purchase_amount >= 10000:
+            discount_rate = 0.15
+    elif purchase_amount >= 5000:
+            discount_rate = 0.10
+    elif purchase_amount >= 2000:
+            discount_rate = 0.05
+    else:
+            discount_rate = 0
+    discount_amount = purchase_amount * discount_rate
+    final_amount = purchase_amount - discount_amount
+    print("Customer:", customer)
+    print("Product:", product)
+    print("Unit price:", unit_price)
+    print("Quantity:", quantity)
+    print("Purchase amount:", purchase_amount)
+    print("Discount amount:", discount_amount)
+    print("Final bill:", final_amount)

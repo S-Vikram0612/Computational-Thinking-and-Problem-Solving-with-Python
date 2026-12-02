@@ -24,11 +24,8 @@ m) Sort the Series based on the day labels in alphabetical order.
 import pandas as pd
 rainfall = pd.Series(
     [12, 0, 25, 8, 45, 0, 18],
-
-
-
     index=["Monday", "Tuesday", "Wednesday", "Thursday",
-           "Friday", "Saturday", "Sunday"]
+                    "Friday", "Saturday", "Sunday"]
 )
 print("Rainfall series:")
 print(rainfall)

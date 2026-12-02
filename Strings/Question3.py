@@ -4,9 +4,9 @@ times the character occurs in the string without using the built-in count() meth
 '''
 
 text = input("Enter a string: ")
-character = input("Enter one character: ")
-if len(character) != 1: raise ValueError("Enter exactly one character")
-count = 0
-for ch in text:
-    if ch == character: count += 1
-print("Occurrences:", count)
+character = input("Enter a character: ")
+occurrences = 0
+for item in text:
+    if item == character:
+            occurrences += 1
+print("Occurrences =", occurrences)

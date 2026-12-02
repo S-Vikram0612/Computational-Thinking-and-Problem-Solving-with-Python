@@ -17,23 +17,59 @@ display the records. Accept a department name and write the details of patients 
 to that department into a separate file named department_report.txt.
 '''
 
-patients = {1001: ("Arun Kumar", 35, "Cardiology", 500), 1002: ("Priya Sharma", 28, "Neurology", 600), 1003: ("Karthik Raj", 45, "Orthopaedics", 400), 1004: ("Meena Devi", 32, "Cardiology", 500), 1005: ("Rahul Kumar", 50, "Neurology", 600)}
-for pid, details in patients.items(): print(pid, details)
-department = input("Department to list: ").strip().title()
-for name, age, dept, fee in patients.values():
-    if dept.lower() == department.lower(): print(name)
-print("Total fees:", sum(p[3] for p in patients.values()))
-highest = max(patients.items(), key=lambda item: item[1][3]); print("Highest fee:", highest)
-pid = int(input("Patient ID: "))
-print(patients.get(pid, "Patient not found"))
-if input("Add a patient? (y/n): ").strip().lower() == "y":
-    new_id = int(input("New patient ID: ")); name = input("Name: "); age = int(input("Age: ")); dept = input("Department: "); fee = float(input("Fee: "))
-    patients[new_id] = (name, age, dept, fee)
-with open("patient_records.txt", "w", encoding="utf-8") as f:
-    for pid, details in patients.items(): f.write(f"{pid}: {details}\n")
-with open("patient_records.txt", encoding="utf-8") as f: print(f.read())
-selected = input("Department for report: ").strip().lower()
-with open("department_report.txt", "w", encoding="utf-8") as f:
-    for pid, details in patients.items():
-        if details[2].lower() == selected: f.write(f"{pid}: {details}\n")
-print("Department report written.")
+patients = {
+    1001: ("Arun Kumar", 35, "Cardiology", 500),
+    1002: ("Priya Sharma", 28, "Neurology", 600),
+    1003: ("Karthik Raj", 45, "Orthopaedics", 400),
+    1004: ("Meena Devi", 32, "Cardiology", 500),
+    1005: ("Rahul Kumar", 50, "Neurology", 600)
+}
+print("All patient records:")
+for patient_id in patients:
+    print(patient_id, patients[patient_id])
+department = input("Enter department to list: ").strip().title()
+print("Patients in", department, ":")
+for patient_id in patients:
+    patient = patients[patient_id]
+    if patient[2].lower() == department.lower():
+            print(patient[0])
+total_fees = 0
+highest_fee = -1
+highest_patients = []
+for patient_id in patients:
+    patient = patients[patient_id]
+    fee = patient[3]
+    total_fees = total_fees + fee
+    if fee > highest_fee:
+            highest_fee = fee
+            highest_patients = [patient[0]]
+    elif fee == highest_fee:
+            highest_patients.append(patient[0])
+print("Total consultation fees:", total_fees)
+print("Highest consultation fee:", highest_fee, highest_patients)
+search_id = int(input("Enter Patient ID to search: "))
+if search_id in patients:
+    print("Patient details:", patients[search_id])
+else:
+    print("Patient not found")
+new_id = int(input("New patient ID: "))
+new_name = input("New patient name: ")
+new_age = int(input("New patient age: "))
+new_department = input("New patient department: ").strip().title()
+new_fee = float(input("Consultation fee: "))
+patients[new_id] = (new_name, new_age, new_department, new_fee)
+fh = open("patient_records.txt", "w")
+for patient_id in patients:
+    fh.write(str(patient_id) + ", " + str(patients[patient_id]) + "\n")
+fh.close()
+fh = open("patient_records.txt", "r")
+print(fh.read())
+fh.close()
+report_department = input("Department for report: ").strip().title()
+fh = open("department_report.txt", "w")
+for patient_id in patients:
+    patient = patients[patient_id]
+    if patient[2].lower() == report_department.lower():
+            fh.write(str(patient_id) + ", " + str(patient) + "\n")
+fh.close()
+print("Department report written to department_report.txt")

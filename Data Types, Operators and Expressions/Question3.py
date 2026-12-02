@@ -9,7 +9,7 @@ b. Devise a solution and represent the same using pseudocode.
 c. Develop a program to compute the temperature conversion.
 '''
 
-celsius = 37
+celsius = float(input("Enter celsius value : "))
 fahrenheit = (celsius * 9 / 5) + 32
 kelvin = celsius + 273.15
 print("Temperature in Fahrenheit =", fahrenheit)

@@ -12,7 +12,7 @@ matrix = [
     [5, 6]
 ]
 transpose = [[row[column] for row in matrix]
-             for column in range(len(matrix[0]))]
+                    for column in range(len(matrix[0]))]
 print("Original matrix:")
 for row in matrix:
     print(row)

@@ -9,13 +9,13 @@ def Find_all(filename):
     fh.close()
     frequency = {}
     for line in lines:
-        words = line.split()
-        for word in words:
-            word = word.strip().lower()
-            if word != "":
-                if word in frequency:
-                    frequency[word] = frequency[word] + 1
-                else:
-                    frequency[word] = 1
+            words = line.split()
+            for word in words:
+                    word = word.strip().lower()
+                    if word != "":
+                            if word in frequency:
+                                    frequency[word] = frequency[word] + 1
+                            else:
+                                    frequency[word] = 1
     return frequency
 print(Find_all("ebook.txt"))
